@@ -26,29 +26,19 @@ Se ejecutó el ciclo completo contra la API real, con sesiones reales de los tre
 | Historial de estados | ✅ 6 transiciones, **todas con su responsable** |
 | Panel Admin: lista de reservas | ✅ con precio, comisión y estado |
 | Una familia no entra a lo administrativo | ✅ 403 |
-| **KPI del tablero del Panel Admin** | ❌ **salen en blanco** |
+| KPI del tablero del Panel Admin | ✅ **corregido el 2026-12-13** |
 
-### La salvedad: los cuatro KPI del tablero
+### Sobre los KPI del tablero
 
-Los recuadros *Profesionales aprobados*, *Solicitudes pendientes*, *Reservas activas* y
-*Residencias publicadas* aparecen **sin número**. No es un problema de datos: hay una
-**dependencia circular entre dos reglas de seguridad** de la base, y la consulta que alimenta
-esos números muere antes de responder.
+Hasta el 13 de diciembre los cuatro recuadros del tablero salían **en blanco**, por una
+dependencia circular entre dos reglas de seguridad de la base. **Ya está corregido**
+(migración 034) y el tablero muestra sus números.
 
-Afecta a tres lecturas, para los tres roles por igual:
+Junto con eso volvieron dos cosas que también estaban caídas por la misma causa: la pestaña
+**Solicitudes** (en Familia y en Admin) y las **Oportunidades** del profesional.
 
-| Afectado | Consecuencia visible |
-|---|---|
-| Métricas del tablero | Los 4 KPI en blanco |
-| Solicitudes de servicio | La pestaña "Solicitudes" sale vacía (Familia y Admin) |
-| Oportunidades | El profesional no ve solicitudes derivadas |
-
-**Lo que sí funciona** y es justamente lo que recorre esta pauta: búsqueda, reserva, pago,
-gestión del profesional, confirmación, reseña, lista de reservas del panel, profesionales,
-usuarios, reportes y el gráfico de reservas por semana.
-
-> El gráfico "Reservas por semana" **sí carga**, así que el tablero no se ve vacío del todo.
-> Aun así, conviene arreglarlo antes de presentar: son los números que más miran.
+Queda cubierto con una prueba de regresión que comprueba, además de que la lectura funcione,
+que **cada quien siga viendo solo lo suyo** — el arreglo no abrió datos ajenos.
 
 ---
 
@@ -123,9 +113,14 @@ es lo que libera el pago. → El guion vuelve a la app Familia antes de cerrar.
 
 **Pantalla:** Inicio del Panel Admin.
 
-Mostrar el gráfico *Reservas por semana* y la tabla *Actividad reciente*. Ir a
-**Profesionales**: se ve el catálogo con profesión, comuna, estado de verificación, documentos
-pendientes y evaluación.
+Partir por los cuatro KPI de arriba —profesionales aprobados, solicitudes pendientes, reservas
+activas y residencias publicadas—, que resumen la operación de un vistazo. Seguir con el
+gráfico *Reservas por semana* y la tabla *Actividad reciente*. Ir a **Profesionales**: se ve el
+catálogo con profesión, comuna, estado de verificación, documentos pendientes y evaluación.
+
+> Conviene volver a este tablero en la escena 6: los números habrán cambiado con la reserva
+> que se haga en vivo, y ese contraste es lo que demuestra que las tres apps comparten una
+> misma base.
 
 > Qué decir: "Geras tiene tres aplicaciones conectadas a una misma base. Esta es la vista de
 > administración: desde acá se aprueba a los profesionales y se supervisa la operación."
@@ -192,11 +187,9 @@ dejada.
 
 ## 7. Qué NO mostrar
 
-- **El tablero de KPI en primer plano** mientras los números estén en blanco (§1). Si hay que
-  pasar por Inicio, hacerlo rápido y detenerse en el gráfico.
-- **La pestaña "Solicitudes"** en Familia o en Admin: sale vacía por el mismo problema.
-- **Oportunidades** en la app Profesional, por lo mismo.
 - Credenciales en pantalla.
+- La pantalla de pago sin mencionar que es un **simulador**: decirlo en voz alta evita que
+  alguien entienda que hay dinero real de por medio.
 
 ## 8. Plan B si algo falla en vivo
 
