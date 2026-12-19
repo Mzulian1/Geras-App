@@ -16,7 +16,12 @@ export function useBooking(bookingId: string | undefined) {
       const { data, error } = await supabase
         .from("bookings")
         .select(
-          "*, professional_profiles(full_name, profile_photo_url), services(name), service_requests(care_recipients(full_name), comunas(name))"
+          // payments: para decir la verdad sobre el pago en la pantalla de
+          // confirmacion en vez de un texto fijo. La familia ya puede
+          // leerlo (politica payments_select_family, migracion 008); una
+          // reserva por solicitud simplemente no tiene fila, y eso no es
+          // un error sino ese camino funcionando.
+          "*, professional_profiles(full_name, profile_photo_url), services(name), payments(status, provider), service_requests(care_recipients(full_name), comunas(name))"
         )
         .eq("id", bookingId!)
         .single();

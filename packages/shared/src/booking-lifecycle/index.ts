@@ -9,7 +9,7 @@
 // esas mismas reglas para la UI, no una segunda copia de la validación
 // — el server siempre vuelve a validar la transición en la base.
 // ============================================================
-import type { BookingStatus } from "../types";
+import type { BookingStatus, PaymentStatus } from "../types";
 
 export const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = {
   awaiting_payment: "Esperando el pago",
@@ -103,4 +103,60 @@ export function canFamilyCancel(status: BookingStatus): boolean {
 
 export function canReviewBooking(status: BookingStatus): boolean {
   return status === "completed";
+}
+
+// ============================================================
+// QUÉ DECIRLE A LA FAMILIA SOBRE EL PAGO
+//
+// La pantalla de confirmación mostraba un texto fijo —"el pago en línea
+// estará disponible próximamente, coordina el pago directamente con el
+// profesional"— debajo de un encabezado que ya decía "Pago recibido".
+// Las dos cosas no podían ser ciertas a la vez, y la familia acababa de
+// pagar, así que la falsa era la de abajo: sobrevivió a que el pago se
+// construyera.
+//
+// Ahora el texto sale del pago real. Dos caminos conviven y los dos son
+// legítimos:
+//
+//   reserva directa     la familia paga en la app; hay fila en `payments`.
+//   reserva por solicitud  nace de un match, sin pago en línea; no la hay.
+//
+// La ausencia de pago no es un error ni algo "pendiente": es el camino
+// por solicitud funcionando como corresponde.
+// ============================================================
+
+export type FamilyPaymentView = { status: PaymentStatus; provider: string } | null;
+
+/** El proveedor activo es un simulador y ninguna pantalla puede decir lo contrario. */
+export function isSimulatedPayment(provider: string | null | undefined): boolean {
+  return provider === "mock";
+}
+
+/**
+ * Una sola frase, en lenguaje corriente, sobre dónde está el dinero.
+ *
+ * Nunca afirma que haya una retención bancaria real: mientras el
+ * proveedor sea el mock, quien llame a esto debe mostrar además el aviso
+ * de simulación (isSimulatedPayment). La regla está escrita en
+ * server/src/services/paymentProvider.ts y vale para las tres apps.
+ */
+export function describeFamilyPayment(bookingStatus: BookingStatus, payment: FamilyPaymentView): string {
+  if (!payment) {
+    if (bookingStatus === "awaiting_payment") return "Estamos registrando tu pago.";
+    return "Esta reserva no se pagó en línea. El pago se coordina directamente con el profesional.";
+  }
+
+  switch (payment.status) {
+    case "pending":
+      return "Estamos confirmando tu pago.";
+    case "held":
+    case "paid":
+      return "Tu pago quedó registrado. Se libera al profesional cuando confirmes que la atención se realizó.";
+    case "released":
+      return "El pago se liberó al profesional.";
+    case "refunded":
+      return "El pago fue devuelto.";
+    case "failed":
+      return "El pago no se pudo completar. Puedes intentarlo otra vez desde Actividad.";
+  }
 }

@@ -8,12 +8,20 @@ import { useLastBookingViewStore } from "@/state/lastBookingViewStore";
 import { TextField } from "@/components/TextField";
 import { SelectChips } from "@/components/SelectChips";
 import { describeMutationError } from "@/lib/errors";
-import { canFamilyConfirmCompletion, canReviewBooking, formatDateTimeCL } from "@geras/shared";
+import {
+  canFamilyConfirmCompletion,
+  canReviewBooking,
+  describeFamilyPayment,
+  formatDateTimeCL,
+  isSimulatedPayment,
+} from "@geras/shared";
+import type { FamilyPaymentView } from "@geras/shared";
 import {
   AppHeader,
   Avatar,
   Card,
   ConfirmationModal,
+  HelpBanner,
   InfoRow,
   LoadingState,
   PrimaryButton,
@@ -60,6 +68,7 @@ const NEXT_STEP: Record<BookingStatus, string | null> = {
 const RATING_OPTIONS = [1, 2, 3, 4, 5].map((value) => ({ value, label: String(value) }));
 
 interface BookingView {
+  payment: FamilyPaymentView;
   status: BookingStatus;
   price: number;
   platformFee: number;
@@ -122,6 +131,10 @@ export default function BookingConfirmationScreen() {
         serviceName: live.services?.name ?? "Servicio",
         recipientFullName: live.service_requests?.care_recipients?.full_name ?? null,
         comunaName: live.service_requests?.comunas?.name ?? null,
+        // El embed llega como arreglo (payments.booking_id no esta
+        // declarado unico), asi que se toma la primera fila; una
+        // reserva por solicitud no trae ninguna.
+        payment: (Array.isArray(live.payments) ? live.payments[0] : live.payments) ?? null,
       }
     : seeded
       ? {
@@ -135,6 +148,10 @@ export default function BookingConfirmationScreen() {
           serviceName: seeded.serviceName,
           recipientFullName: seeded.recipientFullName,
           comunaName: seeded.comunaName,
+          // Lo sembrado se arma antes de pagar, asi que no hay pago que
+          // mostrar: el texto cae en el estado de la reserva hasta que
+          // la lectura real resuelva.
+          payment: null,
         }
       : null;
 
@@ -250,13 +267,22 @@ export default function BookingConfirmationScreen() {
           <InfoRow label="Duración" value={`${view.durationMinutes} min`} />
         </SectionCard>
 
-        <SectionCard icon="person-circle" title="Persona mayor">
-          <InfoRow label="Para" value={view.recipientFullName ?? "—"} />
-        </SectionCard>
+        {/* Una reserva directa no guarda persona mayor ni comuna (bookings
+            no tiene comuna_id y request_id va NULL). Antes igual se
+            dibujaban las dos tarjetas con un guion adentro, que se lee
+            como un dato que falta por cargar. Si no aplica, no se
+            muestra. */}
+        {view.recipientFullName ? (
+          <SectionCard icon="person-circle" title="Persona mayor">
+            <InfoRow label="Para" value={view.recipientFullName} />
+          </SectionCard>
+        ) : null}
 
-        <SectionCard icon="location" title="Ubicación">
-          <InfoRow label="Comuna" value={view.comunaName ?? "—"} />
-        </SectionCard>
+        {view.comunaName ? (
+          <SectionCard icon="location" title="Ubicación">
+            <InfoRow label="Comuna" value={view.comunaName} />
+          </SectionCard>
+        ) : null}
 
         <SectionCard icon="pricetag" title="Precio">
           <InfoRow label="Precio" value={`$${view.price.toLocaleString("es-CL")}`} />
@@ -265,8 +291,18 @@ export default function BookingConfirmationScreen() {
 
         <SectionCard icon="card" title="Estado de pago">
           <Text style={{ fontSize: 13, color: theme.textSecondary, lineHeight: 19 }}>
-            El pago en línea estará disponible próximamente. Coordina el pago directamente con el profesional.
+            {describeFamilyPayment(view.status, view.payment)}
           </Text>
+          {isSimulatedPayment(view.payment?.provider) ? (
+            <View style={{ marginTop: 12 }}>
+              <HelpBanner
+                tone="info"
+                icon="flask-outline"
+                title="MODO SIMULACIÓN"
+                message="Este flujo de pago está en modo desarrollo. No se realizará ningún cobro real y no se retiene dinero en ninguna cuenta."
+              />
+            </View>
+          ) : null}
         </SectionCard>
 
         {actionError ? <Text style={{ fontSize: 13, color: theme.error }}>{actionError}</Text> : null}

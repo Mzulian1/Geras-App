@@ -691,14 +691,18 @@ export default function NewServiceRequestScreen() {
               </SummaryCard>
             ) : null}
 
-            {/* Preparación de pago: sin cobros reales todavía — ver
-                lib/features.ts::paymentsEnabled. Cuando se active, esta
-                sección pasa a pedir un método de pago real. */}
+            {/* Este es el camino POR SOLICITUD, que no cobra en linea: la
+                familia pide una atencion, un profesional la toma y el pago
+                se arregla entre ellos. Decia "el pago en linea estara
+                disponible proximamente", y eso dejo de ser cierto cuando se
+                construyo la reserva directa (/booking/payment, que si
+                cobra). Lo correcto no es prometerlo: es decir que esta via
+                no lo incluye. Ver lib/features.ts::paymentsEnabled. */}
             <SummaryCard icon="card" title="Estado de pago">
               <Text style={{ fontSize: 13, color: theme.textSecondary, lineHeight: 19 }}>
                 {paymentsEnabled
                   ? "Elige tu método de pago para confirmar la reserva."
-                  : "El pago en línea estará disponible próximamente. Por ahora, coordina el pago directamente con el profesional o la residencia."}
+                  : "Esta solicitud no incluye pago en línea. El pago se coordina directamente con el profesional o la residencia."}
               </Text>
             </SummaryCard>
 
