@@ -8,8 +8,8 @@ narra encima. El guion de narración, con los tiempos de cada bloque, está en
 
 | Archivo | Duración | Para qué |
 |---|---|---|
-| `GERAS-recorrido-8min.mp4` | 8:06 | El de la presentación (mismo recorrido a 1,25×) |
-| `GERAS-recorrido-completo.mp4` | 10:08 | El original, a velocidad normal |
+| `GERAS-recorrido-8min.mp4` | 8:09 | El de la presentación (mismo recorrido a 1,25×) |
+| `GERAS-recorrido-completo.mp4` | 10:12 | El original, a velocidad normal |
 
 1280×720, H.264, **sin audio**. Nueve bloques, cada uno con un rótulo en pantalla.
 

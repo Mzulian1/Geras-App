@@ -1,6 +1,6 @@
 # Guion de narración — video demo de GERAS
 
-Para leer **mientras corre** `demo-video/GERAS-recorrido-8min.mp4` (8:06, sin audio).
+Para leer **mientras corre** `demo-video/GERAS-recorrido-8min.mp4` (8:09, sin audio).
 Presentación del **22 de diciembre de 2026**.
 
 Cada bloque empieza con una **tarjeta verde de 2 segundos** que anuncia qué viene. Esa tarjeta es
@@ -146,12 +146,12 @@ Es el bloque más largo. Hay tiempo; no hay que apurarse.
 
 ---
 
-## 6:23 – 6:48 · Panel Admin — la operación de hoy
+## 6:23 – 6:51 · Panel Admin — la operación de hoy
 
 **En pantalla:** Inicio del Panel Admin.
 
-Bloque corto. Los indicadores tardan unos segundos en cargar: aprovecha ese momento para la
-primera frase y nombra los números recién cuando aparezcan.
+Bloque corto, y la pantalla no se mueve: el tablero aparece ya cargado desde el primer
+fotograma y se queda quieto. El ritmo lo pones tú.
 
 > "Y acá es donde todo se ve junto. Este es el panel de administración.
 >
@@ -160,7 +160,7 @@ primera frase y nombra los números recién cuando aparezcan.
 
 ---
 
-## 6:48 – 7:34 · Panel Admin — dar de alta a un profesional
+## 6:51 – 7:37 · Panel Admin — dar de alta a un profesional
 
 **En pantalla:** ficha de Tomás Rivas Soto → Aprobar perfil.
 
@@ -172,14 +172,14 @@ primera frase y nombra los números recién cuando aparezcan.
 > Y sus documentos de verificación. Viven en un repositorio **privado**: se abren con un enlace
 > firmado que caduca, y el acceso directo está bloqueado."
 
-*(Al aprobar, ~7:20.)*
+*(Al aprobar, ~7:23.)*
 
 > "Se aprueba con una nota interna, que queda registrada. Desde este momento Tomás es visible para
 > las familias."
 
 ---
 
-## 7:34 – 8:06 · Panel Admin — supervisar y cerrar
+## 7:37 – 8:09 · Panel Admin — supervisar y cerrar
 
 **En pantalla:** Reservas → Profesionales.
 
@@ -212,8 +212,8 @@ primera frase y nombra los números recién cuando aparezcan.
 - **Si te quedas largo**, salta las frases en cursiva del bloque siguiente.
 - **No digas que el dinero "queda retenido"** en una cuenta. El proveedor es un simulador y las
   pantallas dicen que no se retiene nada; afirmar lo contrario te deja contradiciendo lo que se ve.
-- **El bloque 7 es el más apretado** (25 segundos). Si prefieres, se puede saltar entero: el panel
-  vuelve a aparecer en los dos bloques siguientes.
+- **El bloque 7 es el más apretado** (25 segundos) y además es una pantalla fija. Si prefieres, se
+  puede saltar entero: el panel vuelve a aparecer en los dos bloques siguientes.
 
 La preparación del equipo, las cuentas y qué hacer si se decide tocar las aplicaciones en vivo
 están en [`PAUTA_DEMO.md`](./PAUTA_DEMO.md).

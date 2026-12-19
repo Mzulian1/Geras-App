@@ -23,9 +23,9 @@ después el profesional, y la administración al final, que es donde se ve todo 
 | 4 | 3:46 – 4:47 | **App Profesional** — iniciar y finalizar la atención |
 | 5 | 4:47 – 5:39 | **App Familia** — confirmar que la atención ocurrió |
 | 6 | 5:39 – 6:23 | **App Familia** — evaluar al profesional |
-| 7 | 6:23 – 6:48 | **Panel Admin** — la operación de hoy |
-| 8 | 6:48 – 7:34 | **Panel Admin** — dar de alta a un profesional |
-| 9 | 7:34 – 8:06 | **Panel Admin** — supervisar y cerrar el ciclo |
+| 7 | 6:23 – 6:51 | **Panel Admin** — la operación de hoy |
+| 8 | 6:51 – 7:37 | **Panel Admin** — dar de alta a un profesional |
+| 9 | 7:37 – 8:09 | **Panel Admin** — supervisar y cerrar el ciclo |
 
 Tiempos medidos sobre el montaje, no estimados. Cada bloque abre con una tarjeta de 2 segundos.
 
