@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { FlatList, Text, View } from "react-native";
 import type { Booking, BookingStatus, ProfessionalBookingAction } from "@geras/shared";
-import { getNextProfessionalAction, formatDateTimeCL } from "@geras/shared";
+import { canProfessionalRespond, getNextProfessionalAction, formatDateTimeCL } from "@geras/shared";
 import {
   Card,
   ConfirmationModal,
@@ -36,14 +36,35 @@ const FILTERS: { key: ReservationFilter; label: string }[] = [
   { key: "finalizadas", label: "Finalizadas" },
 ];
 
-const EN_CURSO: BookingStatus[] = ["en_route", "in_progress", "professional_completed"];
-const FINALIZADAS: BookingStatus[] = ["completed", "cancelled"];
+// A qué pestaña va cada estado.
+//
+// Es un Record COMPLETO a propósito, no una cadena de `if` con un
+// `return "finalizadas"` al final. Ese default fue justamente el bug:
+// `paid_awaiting_confirmation` —una reserva pagada esperando respuesta—
+// caía en "Finalizadas" sin que nadie lo hubiera decidido, y el
+// profesional no tenía dónde aceptarla. Al declararlos todos, agregar un
+// estado nuevo al enum rompe la compilación acá y obliga a elegir su
+// pestaña en vez de dejar que se cuele en la equivocada.
+const PESTANA_POR_ESTADO: Record<BookingStatus, ReservationFilter> = {
+  // Esperando respuesta del profesional: por solicitud o ya pagada.
+  pending: "pendientes",
+  paid_awaiting_confirmation: "pendientes",
+  // El horario está tomado mientras la familia paga. No es "finalizada".
+  awaiting_payment: "pendientes",
+
+  confirmed: "proximas",
+
+  en_route: "en_curso",
+  in_progress: "en_curso",
+  professional_completed: "en_curso",
+
+  completed: "finalizadas",
+  cancelled: "finalizadas",
+  disputed: "finalizadas",
+};
 
 function classify(status: BookingStatus): ReservationFilter {
-  if (status === "pending") return "pendientes";
-  if (status === "confirmed") return "proximas";
-  if (EN_CURSO.includes(status)) return "en_curso";
-  return "finalizadas";
+  return PESTANA_POR_ESTADO[status];
 }
 
 // Tab "Reservas" (Fase 4): Pendientes / Próximas / En curso /
@@ -156,7 +177,7 @@ export default function ReservasScreen() {
                     {item.duration_minutes} min · ${item.price.toLocaleString("es-CL")}
                   </Text>
 
-                  {item.status === "pending" ? (
+                  {canProfessionalRespond(item.status) ? (
                     <View style={{ flexDirection: "row", gap: 10, marginTop: 8 }}>
                       <View style={{ flex: 1 }}>
                         <PrimaryButton label="Aceptar" onPress={() => handleAccept(item.id)} loading={acceptBooking.isPending} fullWidth />

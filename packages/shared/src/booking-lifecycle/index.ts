@@ -39,6 +39,30 @@ export function isActiveBooking(status: BookingStatus): boolean {
   return !["completed", "cancelled", "disputed"].includes(status);
 }
 
+/**
+ * ¿Le toca al profesional aceptar o rechazar esta reserva?
+ *
+ * Son DOS estados, no uno, y conviene tener claro por qué:
+ *
+ *   `pending`                    reserva nacida de una solicitud/match.
+ *   `paid_awaiting_confirmation` reserva directa que la familia ya pagó.
+ *
+ * Los dos significan lo mismo para el profesional —"hay una reserva
+ * esperando tu respuesta"— aunque vengan por caminos distintos.
+ *
+ * Esto existe porque `paid_awaiting_confirmation` quedaba agrupado con
+ * `awaiting_payment` bajo "etapa de pago", y de ahí salía la idea de que
+ * "la acción que sigue es del sistema de pago, no de una persona". Para
+ * `awaiting_payment` es cierto; para `paid_awaiting_confirmation` no: el
+ * pago ya ocurrió y quien tiene que actuar es el profesional. Con esa
+ * confusión, la pantalla de Reservas mandaba la reserva pagada a
+ * "Finalizadas" y sin botones, así que la familia pagaba y el
+ * profesional no tenía forma de aceptarla.
+ */
+export function canProfessionalRespond(status: BookingStatus): boolean {
+  return status === "pending" || status === "paid_awaiting_confirmation";
+}
+
 export type ProfessionalBookingAction = "en-route" | "start" | "complete-service";
 
 const PROFESSIONAL_ACTION_BY_STATUS: Partial<Record<BookingStatus, { action: ProfessionalBookingAction; label: string }>> = {
