@@ -2,7 +2,9 @@
 
 Grabado el **19 de diciembre de 2026** contra el ambiente de **staging**, para la presentación del
 Proyecto de Título del **22 de diciembre**. Es **la** demostración: se reproduce en silencio y se
-narra encima. El guion de narración está en [`../docs/PAUTA_DEMO.md`](../docs/PAUTA_DEMO.md).
+narra encima. El guion de narración, con los tiempos de cada bloque, está en
+[`../docs/GUION_DEMO.md`](../docs/GUION_DEMO.md); la preparación del equipo, en
+[`../docs/PAUTA_DEMO.md`](../docs/PAUTA_DEMO.md).
 
 | Archivo | Duración | Para qué |
 |---|---|---|
