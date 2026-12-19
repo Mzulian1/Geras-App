@@ -136,9 +136,6 @@ reseña recién dejada.
 ## 3. Qué no mostrar
 
 - **Credenciales** en pantalla.
-- **La pantalla de detalle de la reserva** justo después de pagar: muestra *"Para —"* y
-  *"Comuna —"* vacíos y un texto que contradice el pago recién hecho. Desde el pago, ir directo
-  a **Actividad**.
 - **El onboarding del profesional**: al guardar la profesión vuelve al paso 1 con los campos en
   blanco. Los datos **sí se guardan**, pero en cámara parece lo contrario. Por eso el guion
   muestra a Tomás ya enviado, no su registro en vivo.
@@ -165,6 +162,10 @@ y acceso directo bloqueado. Aprobación de profesional con nota registrada.
 
 **Corregido ese mismo día:** el profesional no podía aceptar una reserva pagada — aparecía en
 "Finalizadas" y sin botones. Ahora llega a **Pendientes** con *Aceptar* y *Rechazar*.
+
+**También corregido:** el detalle de la reserva se contradecía —decía "Pago recibido" arriba y
+"coordina el pago con el profesional" abajo— y mostraba *"Para —"* y *"Comuna —"* vacíos. Ahora el
+texto sale del pago real y esa pantalla **sí se puede mostrar** en cámara.
 
 **Pendiente conocido:** la bitácora guarda la nota de cada decisión pero no quién la tomó
 (muestra "por sistema").
